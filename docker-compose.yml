@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: localrag-qdrant
+    ports:
+      - "6333:6333"    # Qdrant HTTP
+      - "6334:6334"    # Qdrant gRPC
+    volumes:
+      - qdrant_data:/qdrant/storage
+      - ./docker/qdrant-config.yaml:/qdrant/config/production.yaml
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:6333/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  qdrant_data:
+    driver: local

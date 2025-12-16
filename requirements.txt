@@ -1,0 +1,7 @@
+markitdown[all]>=0.1.4
+qdrant-client>=1.16.2
+ollama>=0.6.1
+inquirer>=3.4.1
+rich>=14.2.0
+python-dotenv>=1.2.1
+pathspec>=0.12.1
